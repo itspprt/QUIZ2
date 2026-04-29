@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif 2 - Uji Pemahamanmu!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #4a69bd; --secondary: #1e3799; --success: #38ada9; --bg: #f1f2f6; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg); padding: 20px; color: #2f3542; }
+        .container { max-width: 650px; background: white; margin: 0 auto; padding: 40px; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        header { text-align: center; border-bottom: 4px solid var(--primary); margin-bottom: 30px; padding-bottom: 15px; }
+        .instruction { background: #e8f1f9; padding: 15px; border-radius: 12px; font-size: 14px; color: var(--secondary); margin-bottom: 30px; text-align: center; font-weight: 600; }
+        .form-group { margin-bottom: 20px; }
+        label.main-label { display: block; font-weight: 700; margin-bottom: 10px; font-size: 14px; color: var(--secondary); }
+        input[type="text"] { width: 100%; padding: 15px; border: 2px solid #dfe4ea; border-radius: 12px; box-sizing: border-box; font-family: inherit; font-size: 14px; transition: 0.3s; }
+        input[type="text"]:focus { border-color: var(--primary); outline: none; background: #f9fbff; }
+        .q-card { background: #ffffff; padding: 25px; border-radius: 18px; margin-bottom: 25px; border: 1px solid #ced6e0; transition: 0.3s; }
+        .q-card:hover { border-color: var(--primary); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .question-text { font-weight: 700; display: block; margin-bottom: 15px; font-size: 16px; color: #2f3542; line-height: 1.5; }
+        .option { display: block; padding: 14px; border: 2px solid #f1f2f6; border-radius: 12px; margin-top: 12px; cursor: pointer; transition: 0.2s; font-size: 14px; }
+        .option:hover { background: #f1f2f6; border-color: #ced6e0; }
+        .option input { margin-right: 12px; transform: scale(1.2); accent-color: var(--primary); }
+        button { background: var(--primary); color: white; border: none; padding: 20px; border-radius: 15px; width: 100%; font-size: 18px; font-weight: 700; cursor: pointer; margin-top: 20px; transition: 0.3s; letter-spacing: 1px; }
+        button:hover { background: var(--secondary); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(74, 105, 189, 0.3); }
+        
+        /* Area Hasil */
+        #result-area { display: none; text-align: center; margin-top: 30px; padding: 40px; background: #ebfcf4; border-radius: 20px; border: 3px solid var(--success); animation: fadeIn 0.5s ease; }
+        .result-info { background: white; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #c3e6cb; text-align: left; }
+        .result-info p { margin: 5px 0; font-size: 16px; color: #155724; }
+        .result-info b { color: var(--secondary); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 style="margin:0; font-size: 24px; color: var(--primary);">KUIS INTERAKTIF 2</h1>
+        <p style="margin:5px 0 0 0; color: #747d8c;">SMP Asshiddiqiyah</p>
+    </header>
+
+    <div class="instruction">
+        Petunjuk: Pilihlah jawaban yang paling tepat!
+    </div>
+
+    <form id="quizForm" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSdpjwpJ9iRFONLMGcUo7BsZbILUAIY4eC34C3jw_sLs04FD3w/formResponse" method="POST">
+        
+        <div class="form-group">
+            <label class="main-label">Nama Lengkap Siswa</label>
+            <input type="text" id="inputNama" name="entry.1082762122" placeholder="Ketik nama lengkap Anda..." required>
+        </div>
+
+        <div class="form-group">
+            <label class="main-label">Kelas</label>
+            <input type="text" id="inputKelas" name="entry.1040686402" placeholder="Contoh: VII-B..." required>
+        </div>
+
+        <hr style="border: 0; border-top: 2px solid #f1f2f6; margin: 40px 0;">
+
+        <div class="q-card">
+            <span class="question-text">Soal 1: Tradisi minum teh khas Cigedug/Cikajang Garut yang mengajarkan kebersamaan adalah...</span>
+            <label class="option"><input type="radio" name="q1" value="0" required> A. Ngopi Bareng</label>
+            <label class="option"><input type="radio" name="q1" value="0"> B. Ngeteh Sorangan</label>
+            <label class="option"><input type="radio" name="q1" value="25"> C. Nyaneut</label>
+            <label class="option"><input type="radio" name="q1" value="0"> D. Nginum Bajigur</label>
+        </div>
+
+        <div class="q-card">
+            <span class="question-text">Soal 2: Manakah di bawah ini yang merupakan dampak negatif globalisasi?</span>
+            <label class="option"><input type="radio" name="q2" value="0" required> A. Mudah mencari informasi untuk tugas sekolah.</label>
+            <label class="option"><input type="radio" name="q2" value="0"> B. Bisa membeli barang dari luar negeri.</label>
+            <label class="option"><input type="radio" name="q2" value="25"> C. Lupa waktu karena terlalu asyik main game online.</label>
+            <label class="option"><input type="radio" name="q2" value="0"> D. Bisa berkomunikasi dengan saudara jauh.</label>
+        </div>
+
+        <div class="q-card">
+            <span class="question-text">Soal 3: Siti melihat temannya, Dayu, sedang menangis karena diejek. Sikap Silih Asah yang seharusnya dilakukan Siti adalah...</span>
+            <label class="option"><input type="radio" name="q3" value="0" required> A. Pura-pura tidak melihat dan pergi.</label>
+            <label class="option"><input type="radio" name="q3" value="25"> B. Menghampiri Dayu, menanyakan apa yang terjadi, dan menenangkannya.</label>
+            <label class="option"><input type="radio" name="q3" value="0"> C. Ikut mengejek Dayu agar dianggap keren.</label>
+            <label class="option"><input type="radio" name="q3" value="0"> D. Merekam Dayu untuk dijadikan story.</label>
+        </div>
+
+        <div class="q-card">
+            <span class="question-text">Soal 4: Apa arti dari "Ngaleuheurkeun Manah" dalam tradisi Nyaneut?</span>
+            <label class="option"><input type="radio" name="q4" value="0" required> A. Membuat teh yang enak.</label>
+            <label class="option"><input type="radio" name="q4" value="0"> B. Duduk melingkar di tikar.</label>
+            <label class="option"><input type="radio" name="q4" value="25"> C. Mencairkan hati yang sedang beku karena masalah.</label>
+            <label class="option"><input type="radio" name="q4" value="0"> D. Menumbuk teh dan gula aren.</label>
+        </div>
+
+        <input type="hidden" name="entry.641530336" id="scoreHidden">
+
+        <button type="button" onclick="prosesKuis()">KIRIM JAWABAN & LIHAT SKOR</button>
+    </form>
+
+    <div id="result-area">
+        <h2 style="margin:0; color: var(--success); margin-bottom: 20px;">HASIL KUIS</h2>
+        
+        <div class="result-info">
+            <p>Nama: <b id="resNama">-</b></p>
+            <p>Kelas: <b id="resKelas">-</b></p>
+        </div>
+
+        <p>Skor Akhir Kamu:</p>
+        <div style="font-size: 80px; font-weight: 700; color: var(--success); line-height: 1;" id="finalScore">0</div>
+        
+        <p style="color: #666; font-size: 14px; margin-top: 20px; border-top: 1px solid #ddd; padding-top: 15px;">
+            Jawaban telah otomatis terkirim ke sistem Guru.
+        </p>
+    </div>
+</div>
+
+<script>
+    function prosesKuis() {
+        const form = document.getElementById('quizForm');
+        const radios = form.querySelectorAll('input[type="radio"]:checked');
+        const nama = document.getElementById('inputNama').value;
+        const kelas = document.getElementById('inputKelas').value;
+        
+        if (radios.length < 4 || !form.checkValidity()) {
+            alert("⚠️ Harap isi Nama, Kelas, dan jawab semua soal terlebih dahulu!");
+            return;
+        }
+
+        // Kalkulasi Skor
+        let total = 0;
+        radios.forEach(r => { total += parseInt(r.value); });
+
+        // Update Tampilan Hasil
+        document.getElementById('resNama').innerText = nama;
+        document.getElementById('resKelas').innerText = kelas;
+        document.getElementById('finalScore').innerText = total;
+        document.getElementById('scoreHidden').value = total;
+
+        // Pengiriman Data ke Google Form
+        const data = new FormData(form);
+        fetch(form.action, {
+            method: 'POST',
+            body: data,
+            mode: 'no-cors'
+        }).then(() => {
+            // Sembunyikan form dan tampilkan area hasil
+            form.style.display = 'none';
+            document.getElementById('result-area').style.display = 'block';
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }).catch(() => {
+            alert("❌ Terjadi kendala internet. Skor tetap muncul namun data gagal terkirim.");
+            form.style.display = 'none';
+            document.getElementById('result-area').style.display = 'block';
+        });
+    }
+</script>
+
+</body>
+</html>
